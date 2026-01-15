@@ -4,7 +4,12 @@ const Skills = () => {
     const { skills } = resumeData;
 
     // Helper to render a category of skills
-    const SkillCategory = ({ title, items }) => (
+    interface SkillCategoryProps {
+        title: string;
+        items: string[];
+    }
+
+    const SkillCategory = ({ title, items }: SkillCategoryProps) => (
         <div style={{ marginBottom: '2rem' }}>
             <h3 style={{ fontSize: '1.2rem', marginBottom: '1rem', color: 'var(--text-primary)' }}>{title}</h3>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>

@@ -1,4 +1,39 @@
-export const resumeData = {
+export interface Experience {
+    company: string;
+    location: string;
+    role: string;
+    period: string;
+    description: string[];
+}
+
+export interface Project {
+    name: string;
+    tech: string[];
+    description: string[];
+}
+
+export interface ResumeData {
+    personalInfo: {
+        name: string;
+        location: string;
+        phone: string;
+        email: string;
+        linkedin: string;
+    };
+    skills: {
+        languages: string[];
+        tools: string[];
+        certifications: string[];
+    };
+    experience: Experience[];
+    projects: Project[];
+    education: {
+        school: string;
+        degree: string;
+    };
+}
+
+export const resumeData: ResumeData = {
     personalInfo: {
         name: "Ravid Rahman",
         location: "Mamaroneck, NY",

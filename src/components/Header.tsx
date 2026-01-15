@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import logoImage from '../assets/IMG_20190722_222308_539.jpg';
 
 const Header = () => {
     const [scrolled, setScrolled] = useState(false);
@@ -39,13 +40,14 @@ const Header = () => {
                 height: '100%'
             }}>
                 <a href="#" style={{
-                    fontSize: '1.5rem',
-                    fontWeight: '700',
-                    background: 'var(--accent-gradient)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent'
+
                 }}>
-                    RR
+                    <img src={logoImage} alt="Logo" style={{
+                        height: '40px',
+                        width: '40px',
+                        borderRadius: '50%',
+                        objectFit: 'cover'
+                    }} />
                 </a>
 
                 <nav>
