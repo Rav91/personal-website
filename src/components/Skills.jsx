@@ -1,0 +1,54 @@
+import { resumeData } from '../data/resume';
+
+const Skills = () => {
+    const { skills } = resumeData;
+
+    // Helper to render a category of skills
+    const SkillCategory = ({ title, items }) => (
+        <div style={{ marginBottom: '2rem' }}>
+            <h3 style={{ fontSize: '1.2rem', marginBottom: '1rem', color: 'var(--text-primary)' }}>{title}</h3>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
+                {items.map((skill, index) => (
+                    <div key={index} className="glass" style={{
+                        padding: '0.8rem 1.5rem',
+                        borderRadius: 'var(--radius-md)',
+                        color: 'var(--text-secondary)',
+                        fontWeight: '500',
+                        transition: 'all 0.2s',
+                        cursor: 'default'
+                    }}
+                        onMouseEnter={(e) => {
+                            e.currentTarget.style.color = 'var(--accent-primary)';
+                            e.currentTarget.style.borderColor = 'var(--accent-primary)';
+                        }}
+                        onMouseLeave={(e) => {
+                            e.currentTarget.style.color = 'var(--text-secondary)';
+                            e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                        }}>
+                        {skill}
+                    </div>
+                ))}
+            </div>
+        </div>
+    );
+
+    return (
+        <section id="skills" style={{ background: 'linear-gradient(to bottom, transparent, rgba(59, 130, 246, 0.05))' }}>
+            <div className="container">
+                <h2 style={{ marginBottom: '3rem' }}>Technical Skills</h2>
+
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '4rem' }}>
+                    <div>
+                        <SkillCategory title="Programming Languages" items={skills.languages} />
+                        <SkillCategory title="Certifications" items={skills.certifications} />
+                    </div>
+                    <div>
+                        <SkillCategory title="Tools & Frameworks" items={skills.tools} />
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+};
+
+export default Skills;

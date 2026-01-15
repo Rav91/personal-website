@@ -1,0 +1,67 @@
+import { useState, useEffect } from 'react';
+
+const Header = () => {
+    const [scrolled, setScrolled] = useState(false);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            setScrolled(window.scrollY > 50);
+        };
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    const navLinks = [
+
+        { name: 'Projects', href: '#projects' },
+        { name: 'Skills', href: '#skills' },
+        { name: 'Education', href: '#education' },
+    ];
+
+    return (
+        <header
+            className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${scrolled ? 'glass' : ''}`}
+            style={{
+                height: 'var(--header-height)',
+                background: scrolled ? 'var(--bg-card)' : 'transparent',
+                backdropFilter: scrolled ? 'blur(10px)' : 'none',
+                borderBottom: scrolled ? '1px solid rgba(255,255,255,0.1)' : 'none',
+                position: 'fixed',
+                width: '100%',
+                zIndex: 1000,
+                top: 0
+            }}
+        >
+            <div className="container" style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                height: '100%'
+            }}>
+                <a href="#" style={{
+                    fontSize: '1.5rem',
+                    fontWeight: '700',
+                    background: 'var(--accent-gradient)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent'
+                }}>
+                    RR
+                </a>
+
+                <nav>
+                    <ul style={{ display: 'flex', gap: '2rem', listStyle: 'none' }}>
+                        {navLinks.map((link) => (
+                            <li key={link.name}>
+                                <a href={link.href} style={{ fontWeight: '500', fontSize: '0.95rem', opacity: 0.9 }}>
+                                    {link.name}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+            </div>
+        </header>
+    );
+};
+
+export default Header;
