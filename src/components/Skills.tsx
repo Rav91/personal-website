@@ -2,7 +2,7 @@
 const Skills = () => {
     const skills = {
         languages: ["Python", "SQL", ".NET", "C#", "Javascript", "jQuery", "HTML/CSS", "Typescript", "React"],
-        tools: ["Visual Studio", "Visual Studio Code", "Jupyter", "Git", "SQL Server Management Studio", "Oracle SQL Developer", "Microsoft Office", "Azure DevOps", "REST API", "Stripe", "Convex", "GitHub Copilot"],
+        tools: ["Visual Studio", "Visual Studio Code", "Jupyter", "Git", "SQL Server Management Studio", "Oracle SQL Developer", "Microsoft Office", "Azure DevOps", "REST API", "Stripe", "Convex", "GitHub Copilot", "Google Antigravity"],
         certifications: ["OCI Generative AI Professional"]
     };
 
@@ -42,8 +42,8 @@ const Skills = () => {
 
     return (
         <section id="skills" style={{ background: 'linear-gradient(to bottom, transparent, rgba(59, 130, 246, 0.05))' }}>
-            <div className="container">
-                <h2 style={{ marginBottom: '3rem' }}>Technical Skills</h2>
+            <div className="container rounded-xl" style={{ background: 'var(--bg-card)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.1)' }}>
+                <h2 style={{ marginBottom: '3rem', marginTop: '1rem' }}>Technical Skills</h2>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '4rem' }}>
                     <div>
