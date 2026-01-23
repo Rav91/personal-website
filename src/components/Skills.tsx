@@ -17,7 +17,7 @@ const Skills = () => {
                     <div key={index} className="glass" style={{
                         padding: '0.8rem 1.5rem',
                         borderRadius: 'var(--radius-md)',
-                        color: 'var(--text-secondary)',
+                        color: 'var(--text-primary)',
                         fontWeight: '500',
                         transition: 'all 0.2s',
                         cursor: 'default'
@@ -27,7 +27,7 @@ const Skills = () => {
                             e.currentTarget.style.borderColor = 'var(--accent-primary)';
                         }}
                         onMouseLeave={(e) => {
-                            e.currentTarget.style.color = 'var(--text-secondary)';
+                            e.currentTarget.style.color = 'var(--text-primary)';
                             e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)';
                         }}>
                         {skill}

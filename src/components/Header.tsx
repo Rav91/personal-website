@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import logoImage from '../assets/IMG_20190722_222308_539.jpg';
+import { resumeData } from '../data/resume';
 
 const Header = () => {
     const [scrolled, setScrolled] = useState(false);
@@ -13,10 +14,9 @@ const Header = () => {
     }, []);
 
     const navLinks = [
-
-        { name: 'Projects', href: '#projects' },
         { name: 'Skills', href: '#skills' },
-        { name: 'Education', href: '#education' },
+        { name: 'GitHub', href: 'https://github.com/Rav91', external: true },
+        { name: 'LinkedIn', href: `https://${resumeData.personalInfo.linkedin}`, external: true },
     ];
 
     return (
@@ -54,7 +54,11 @@ const Header = () => {
                     <ul style={{ display: 'flex', gap: '2rem', listStyle: 'none' }}>
                         {navLinks.map((link) => (
                             <li key={link.name}>
-                                <a href={link.href} style={{ fontWeight: '500', fontSize: '0.95rem', opacity: 0.9 }}>
+                                <a
+                                    href={link.href}
+                                    style={{ fontWeight: '500', fontSize: '0.95rem', opacity: 0.9 }}
+                                    {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                                >
                                     {link.name}
                                 </a>
                             </li>
