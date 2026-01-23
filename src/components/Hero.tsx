@@ -1,9 +1,4 @@
-import { resumeData } from '../data/resume';
-
-
-
 const Hero = () => {
-    const { name, location } = resumeData.personalInfo;
 
     return (
         <section id="hero" style={{
@@ -61,7 +56,7 @@ const Hero = () => {
                         background: 'var(--accent-gradient)',
                         WebkitBackgroundClip: 'text',
                         WebkitTextFillColor: 'transparent'
-                    }}>{name}</span>.
+                    }}>Ravid Rahman</span>.
                 </h1>
 
                 <p style={{

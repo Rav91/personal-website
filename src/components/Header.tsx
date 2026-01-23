@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import logoImage from '../assets/IMG_20190722_222308_539.jpg';
-import { resumeData } from '../data/resume';
 
 const Header = () => {
     const [scrolled, setScrolled] = useState(false);
@@ -16,7 +15,7 @@ const Header = () => {
     const navLinks = [
         { name: 'Skills', href: '#skills' },
         { name: 'GitHub', href: 'https://github.com/Rav91', external: true },
-        { name: 'LinkedIn', href: `https://${resumeData.personalInfo.linkedin}`, external: true },
+        { name: 'LinkedIn', href: `https://www.linkedin.com/in/rav91/`, external: true },
     ];
 
     return (

@@ -1,7 +1,10 @@
-import { resumeData } from '../data/resume';
 
 const Skills = () => {
-    const { skills } = resumeData;
+    const skills = {
+        languages: ["Python", "SQL", ".NET", "C#", "Javascript", "jQuery", "HTML/CSS", "Typescript", "React"],
+        tools: ["Visual Studio", "Visual Studio Code", "Jupyter", "Git", "SQL Server Management Studio", "Oracle SQL Developer", "Microsoft Office", "Azure DevOps", "REST API", "Stripe", "Convex", "GitHub Copilot"],
+        certifications: ["OCI Generative AI Professional"]
+    };
 
     // Helper to render a category of skills
     interface SkillCategoryProps {
