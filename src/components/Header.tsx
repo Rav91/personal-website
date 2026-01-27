@@ -23,7 +23,7 @@ const Header = () => {
             className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${scrolled ? 'glass' : ''}`}
             style={{
                 height: 'var(--header-height)',
-                background: scrolled ? 'var(--bg-card)' : 'transparent',
+                background: scrolled ? 'rgba(21, 21, 21, 0.5)' : 'transparent',
                 backdropFilter: scrolled ? 'blur(10px)' : 'none',
                 borderBottom: scrolled ? '1px solid rgba(255,255,255,0.1)' : 'none',
                 position: 'fixed',
